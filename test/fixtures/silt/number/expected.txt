@@ -1,0 +1,198 @@
+## as two read 2
+0.:int=2
+## as three read 3
+0.:int=3
+## as half read 2.5
+0.:float=2.5
+## as twofloat read 2.0
+0.:float=2.0
+## as minus read -7
+0.:int=-7
+## as zero read 0
+0.:int=0
+## as minuszero read 0.:int=-0
+0.:int=-0
+## as long read 99999999999999999999
+0.:int=99999999999999999999
+## as longless read 99999999999999999998
+0.:int=99999999999999999998
+## as longer read 100000000000000000000
+0.:int=100000000000000000000
+## as neglong read -99999999999999999999
+0.:int=-99999999999999999999
+## as neglonger read -100000000000000000000
+0.:int=-100000000000000000000
+## number__gt @three $two
+true
+## number__gt @two $three
+false
+## number__gt @two $two
+false
+## number__lt @two $three
+true
+## number__lt @three $two
+false
+## number__eq @two $two
+true
+## number__eq @two $three
+false
+## number__ne @two $three
+true
+## number__ne @two $two
+false
+## number__ne @two $twofloat
+false
+## number__ne @long $longless
+true
+## number__gte @two $two
+true
+## number__gte @two $three
+false
+## number__lte @two $two
+true
+## number__lte @three $two
+false
+## number__lt @minus $two
+true
+## number__gt @half $two
+true
+## number__lt @half $two
+false
+## number__eq @two $twofloat
+true
+## number__gte @twofloat $two
+true
+## number__lte @half $two
+false
+## number__gt @long $longless
+true
+## number__lt @long $longless
+false
+## number__lt @long $longer
+true
+## number__eq @long $long
+true
+## number__gt @long $two
+true
+## number__lt @two $long
+true
+## number__gt @neglong $long
+false
+## number__lt @neglong $long
+true
+## number__gt @long $neglong
+true
+## number__gt @neglong $neglonger
+true
+## number__lt @neglonger $neglong
+true
+## number__eq @neglong $neglong
+true
+## number__lt @neglong $minus
+true
+## number__gt @long $minuszero
+true
+## number__gt @long $half
+true
+## is_positive @three
+true
+## is_positive @zero
+false
+## is_positive @minus
+false
+## is_positive @half
+true
+## is_positive @long
+true
+## is_negative @minus
+true
+## is_negative @zero
+false
+## is_negative @minuszero
+false
+## is_negative @neglong
+true
+## is_negative @half
+false
+## as zerofloat read 0.0
+0.:float=0.0
+## is_zero @zero
+true
+## is_zero @zerofloat
+true
+## is_zero @minuszero
+true
+## is_zero @three
+false
+## is_zero @half
+false
+## as word str 3
+0.:str="3"
+## as list read [1,2]
+0.0:int=1
+0.1:int=2
+## as nan read 0.:float=nan
+0.:float=nan
+## as inf read 0.:float=inf
+0.:float=inf
+## number__gt @word $two
+!! 1 ERROR: silt: a number is one int or one float, not '0.:str="3"'
+## number__gt @two $word
+!! 1 ERROR: silt: a number is one int or one float, not '0.:str="3"'
+## number__gt @list $two
+!! 1 ERROR: silt: a number is one int or one float, not '0.0:int=1
+0.1:int=2'
+## number__gt @two
+!! 1 ERROR: silt: a number is one int or one float, not ''
+## number__lt @nan $two
+!! 1 ERROR: silt: a comparison takes a finite number, not nan
+## number__lt @two $inf
+!! 1 ERROR: silt: a comparison takes a finite number, not inf
+## is_positive @nan
+false
+## is_negative @word
+false
+## number__ne @two $word
+!! 1 ERROR: silt: a number is one int or one float, not '0.:str="3"'
+## is_zero @word
+false
+## is_zero @nan
+false
+## is_zero @list
+false
+## is_number @three
+true
+## is_number @half
+true
+## is_number @nan
+true
+## is_number @word
+false
+## is_number @list
+false
+## is_integer @three
+true
+## is_integer @long
+true
+## is_integer @twofloat
+false
+## is_integer @word
+false
+## is_nan @nan
+true
+## is_nan @inf
+false
+## is_nan @three
+false
+## is_nan @word
+false
+## is_positive @inf
+true
+## as neginf read 0.:float=-inf
+0.:float=-inf
+## is_negative @neginf
+true
+## is_negative @inf
+false
+## is_zero @inf
+false

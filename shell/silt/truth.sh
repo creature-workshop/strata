@@ -1,8 +1,8 @@
 #!/bin/sh
 
 : <<'MODULE'
-silt__is_true, silt__is_false and silt__is_zero: whether a document is one
-scalar, in the one spelling it has. silt__not: the opposite of a bool.
+silt__is_true and silt__is_false: whether a document is one bool, in the
+one spelling it has. silt__not: the opposite of a bool.
 MODULE
 
 : <<'PUB_FUN'
@@ -22,16 +22,6 @@ PUB_FUN
 silt__is_false() {
   __silt__out "$1" || return 1
   __silt__is_spelled "$2" '0.:bool=false'
-  __silt__answer
-}
-
-: <<'PUB_FUN'
-The plumbing of @is_zero: the same arguments in the same order, and the same
-answer. shell/silt/porcelain/_truth.sh documents it.
-PUB_FUN
-silt__is_zero() {
-  __silt__out "$1" || return 1
-  __silt__is_spelled "$2" '0.:int=0'
   __silt__answer
 }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/truth.sh: @is_true, @is_false, @is_zero, @not.
+The `@` names in shell/silt/truth.sh: @is_true, @is_false, @not.
 FRAGMENT
 
 : <<'PUB_FUN'
@@ -40,24 +40,6 @@ args:
 PUB_FUN
 @is_false() {
   silt__is_false "$@"
-}
-
-: <<'PUB_FUN'
-Answers true when the SILT document is the int 0, and false for any other
-document: the float 0.0, the int -0, the str spelling a zero, anything.
-
-  @is_zero none '0.:int=0'   ->  none=true
-
-  The same, with each SILT document written as JSON:
-
-    @is_zero none 0   ->  none=true
-
-args:
-  $1  The name of the variable to answer in
-  $2  The SILT document
-PUB_FUN
-@is_zero() {
-  silt__is_zero "$@"
 }
 
 : <<'PUB_FUN'

@@ -14,7 +14,7 @@ silt__sort() {
 
   __silt__require_list "${2-}" sort || return 1
   __silt__ANSWER=''
-  __silt__hand_off "$2" 'order elements sorting sort' || return 1
+  __silt__hand_off "$2" 'order elements number_compare sorting sort' || return 1
 
   __silt__OUT="$__silt__sort__out"
   __silt__answer
