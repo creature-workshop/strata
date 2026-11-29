@@ -1,0 +1,11 @@
+corpus-add answers the header with a document added. The first document
+gives the index an entry per key with the type each carries, and gets the
+toc's first entry with its path and line count. The uses stay as they were,
+because a natural primitive is never listed. A second document adds only
+what is new: a key the index lacks, a type a key had not carried, and the
+next toc entry. A scalar adds keyless-line to the uses and no key. to_strh
+then writes the header as document 0 and a document under the number its toc
+entry gives it. The calls end with what corpus-add refuses: a path the toc
+has, a path with an empty, . or .. segment, the path __header__ at the root
+and not under a directory, a missing path, a closed header, a document that
+is not a header, and a type no natural primitive names.

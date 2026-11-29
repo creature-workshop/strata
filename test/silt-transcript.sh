@@ -51,10 +51,10 @@
 # extras; apply takes the list and the words of a command; project takes its keys. A call written "as <name> <call>" keeps
 # its answer in a register, "@<name>" in place of the document makes a call
 # read that register, and a writer's words may name one as "$<name>": obj,
-# arr and split take their words alone; bind takes keys, and with takes
+# arr, split and corpus-new take their words alone; bind takes keys, and with takes
 # keys, then --, then a command; push, set, patch, concat, join, equals,
 # merge, deepmerge, flatten, difference, intersect, validate, number__gt, number__lt, number__eq, number__ne, number__gte, number__lte, to_strh and to_strt take the
-# document first;
+# document first, and corpus-add takes a header first, then the document and its path;
 # str and time take the rest of the line as their text. now takes no
 # argument, and its result is printed with every digit replaced by 9,
 # because the current time is different on every run.
@@ -79,10 +79,16 @@ transcript__require_usage() {
   fi
 }
 
-# Sources the reader, telling it where it lives for the shells that cannot tell.
+# Sources the reader, telling it where it lives for the shells that cannot
+# tell, and then the corpus verbs when they are beside it.
 transcript__load_library() {
   export SILT_DIR="${1%/*}"
   . "$1"
+
+  if [ -f "$SILT_DIR/../lib/strata/api.sh" ]; then
+    export STRATA_DIR="$SILT_DIR/../lib/strata"
+    . "$STRATA_DIR/api.sh"
+  fi
 }
 
 # The document's text, or nothing when no file was named.
@@ -117,7 +123,7 @@ transcript__run_call() {
 
   # shellcheck disable=SC2086  # a writer's words are split on purpose
   case "${1%% *}" in
-    obj | arr | bind | with | apply | push | set | patch | get-first | string-first | concat | join | split | equals | pick | without | merge | deepmerge | flatten | difference | intersect | validate | to_strh | to_strt | sort_by | group_by | min | max | number__gt | number__lt | number__eq | number__ne | number__gte | number__lte | run | run-bare) transcript__run_writer "${1%% *}" $__transcript__run_call__rest ;;
+    obj | arr | bind | with | apply | push | set | patch | get-first | string-first | concat | join | split | equals | pick | without | merge | deepmerge | flatten | difference | intersect | validate | to_strh | to_strt | sort_by | group_by | min | max | number__gt | number__lt | number__eq | number__ne | number__gte | number__lte | corpus-new | corpus-add | run | run-bare) transcript__run_writer "${1%% *}" $__transcript__run_call__rest ;;
     map | mapi | mapk | filter | filteri | filterk | find | findi | findk | any | all | reduce | reducei | reducek | project) transcript__run_collection "${1%% *}" $__transcript__run_call__rest ;;
     *) transcript__run_verb "${1%% *}" "$__transcript__run_call__rest" ;;
   esac
@@ -148,6 +154,8 @@ transcript__run_writer() {
 
   case "$__transcript__run_writer__verb" in
     obj | arr | split) golden__capture "silt__$__transcript__run_writer__verb" GOLDEN_ANSWER "$@" ;;
+    corpus-new) golden__capture strata__corpus__new GOLDEN_ANSWER "$@" ;;
+    corpus-add) golden__capture strata__corpus__add GOLDEN_ANSWER "$DOCUMENT_FOR_CALL" "$@" ;;
     bind) transcript__bind "$@" ;;
     with) transcript__with "$@" ;;
     apply) golden__capture silt__apply "$DOCUMENT_FOR_CALL" "$@" ;;

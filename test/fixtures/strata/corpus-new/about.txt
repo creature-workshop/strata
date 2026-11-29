@@ -1,0 +1,6 @@
+corpus-new answers a new corpus header: a fingerprint with the two seeds,
+the generator, closed as false, the grammar's version and the features used
+so far, then an empty index and an empty toc. to_strh writes it as document
+0, and under the seeds of ADR.9's vector its first three LIDs are the
+vector's. The calls end with the seeds corpus-new refuses: one out of range,
+one that is not an int, one with a zero in front, and one that is missing.

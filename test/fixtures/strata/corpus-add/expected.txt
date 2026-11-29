@@ -1,0 +1,229 @@
+## as h corpus-new 1299709 104729
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=false
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+0."index":list
+0."toc":list
+## as first read {"name":"build","ok":true,"reads":["lib/a.sh"]}
+0."name":str="build"
+0."ok":bool=true
+0."reads":list
+1.0:str="lib/a.sh"
+## as one corpus-add @h $first jobs/2026-09
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=false
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+0."index":list
+1.0:map
+2."key":str="name"
+2."takes":list
+3.0:str="str"
+1.1:map
+2."key":str="ok"
+2."takes":list
+3.0:str="bool"
+1.2:map
+2."key":str="reads"
+2."takes":list
+3.0:str="list"
+0."toc":list
+1.0:map
+2."path":str="jobs/2026-09"
+2."lines":int=4
+## as second read {"name":null,"took":1.5}
+0."name":null
+0."took":float=1.5
+## as two corpus-add @one $second jobs/2026-10
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=false
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+0."index":list
+1.0:map
+2."key":str="name"
+2."takes":list
+3.0:str="str"
+3.1:str="null"
+1.1:map
+2."key":str="ok"
+2."takes":list
+3.0:str="bool"
+1.2:map
+2."key":str="reads"
+2."takes":list
+3.0:str="list"
+1.3:map
+2."key":str="took"
+2."takes":list
+3.0:str="float"
+0."toc":list
+1.0:map
+2."path":str="jobs/2026-09"
+2."lines":int=4
+1.1:map
+2."path":str="jobs/2026-10"
+2."lines":int=2
+## as word str x
+0.:str="x"
+## corpus-add @two $word notes
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=false
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+2.2:str="keyless-line"
+0."index":list
+1.0:map
+2."key":str="name"
+2."takes":list
+3.0:str="str"
+3.1:str="null"
+1.1:map
+2."key":str="ok"
+2."takes":list
+3.0:str="bool"
+1.2:map
+2."key":str="reads"
+2."takes":list
+3.0:str="list"
+1.3:map
+2."key":str="took"
+2."takes":list
+3.0:str="float"
+0."toc":list
+1.0:map
+2."path":str="jobs/2026-09"
+2."lines":int=4
+1.1:map
+2."path":str="jobs/2026-10"
+2."lines":int=2
+1.2:map
+2."path":str="notes"
+2."lines":int=1
+## to_strh @two 1299709 104729 0
+505b3e7c79c7e1f3 0."fingerprint":map
+505b3e7c68c84c23 1."seeds":map
+505b3e7c7b970259 2."document":int=1299709
+505b3e7c2da30f25 2."line":int=104729
+505b3e7c44fbaa08 1."rng":str="ecuyer1988-doc-line"
+505b3e7c6066a65c 1."closed":bool=false
+505b3e7c6ccdd5cb 1."version":int=1
+505b3e7c152af53b 1."uses":list
+505b3e7c208f4107 2.0:str="ecuyer1988-doc-line"
+505b3e7c3753478c 2.1:str="toc"
+505b3e7c1b0f8b23 0."index":list
+505b3e7c3790b151 1.0:map
+505b3e7c1a39ea10 2."key":str="name"
+505b3e7c4851b2de 2."takes":list
+505b3e7c520119df 3.0:str="str"
+505b3e7c283b0591 3.1:str="null"
+505b3e7c39705dce 1.1:map
+505b3e7c797d6663 2."key":str="ok"
+505b3e7c6ecac80c 2."takes":list
+505b3e7c53dd2f3a 3.0:str="bool"
+505b3e7c564dbc34 1.2:map
+505b3e7c2a8205b7 2."key":str="reads"
+505b3e7c2f2a7dca 2."takes":list
+505b3e7c43ac8b04 3.0:str="list"
+505b3e7c43643b57 1.3:map
+505b3e7c1cce6b69 2."key":str="took"
+505b3e7c106463ef 2."takes":list
+505b3e7c2b82bc26 3.0:str="float"
+505b3e7c6c8e1f89 0."toc":list
+505b3e7c2eb11b39 1.0:map
+505b3e7c269ff5b2 2."path":str="jobs/2026-09"
+505b3e7c3e84fd2e 2."lines":int=4
+505b3e7c16e6853c 1.1:map
+505b3e7c737670f6 2."path":str="jobs/2026-10"
+505b3e7c5b1b234a 2."lines":int=2
+## to_strh @second 1299709 104729 2
+6f59b87579c7e1f3 0."name":null
+6f59b87568c84c23 0."took":float=1.5
+## corpus-add @two $second jobs/2026-09
+!! 1 ERROR: silt: the corpus already holds a document at jobs/2026-09
+## corpus-add @h $first /jobs
+!! 1 ERROR: strata: a document's path is segments joined by /, none of them empty, . or .., not '/jobs'
+## corpus-add @h $first jobs//x
+!! 1 ERROR: strata: a document's path is segments joined by /, none of them empty, . or .., not 'jobs//x'
+## corpus-add @h $first jobs/../x
+!! 1 ERROR: strata: a document's path is segments joined by /, none of them empty, . or .., not 'jobs/../x'
+## corpus-add @h $first __header__
+!! 1 ERROR: strata: the path __header__ is the corpus's own header, and no document takes it
+## corpus-add @h $first jobs/__header__
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=false
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+0."index":list
+1.0:map
+2."key":str="name"
+2."takes":list
+3.0:str="str"
+1.1:map
+2."key":str="ok"
+2."takes":list
+3.0:str="bool"
+1.2:map
+2."key":str="reads"
+2."takes":list
+3.0:str="list"
+0."toc":list
+1.0:map
+2."path":str="jobs/__header__"
+2."lines":int=4
+## corpus-add @h $first
+!! 1 ERROR: strata: a document's path is segments joined by /, none of them empty, . or .., not ''
+## as shut bool true
+0.:bool=true
+## as closed set @h .fingerprint.closed $shut
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=true
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+0."index":list
+0."toc":list
+## corpus-add @closed $first jobs/2026-09
+!! 1 ERROR: silt: the header is closed, and a document is added to an open one
+## corpus-add @first $first jobs/2026-09
+!! 1 ERROR: silt: not a corpus header: it has no fingerprint
+## as odd read 0."id":uuid=7
+0."id":uuid=7
+## corpus-add @h $odd ids
+!! 1 ERROR: silt: line 1: no natural primitive is named uuid: 0."id":uuid=7
