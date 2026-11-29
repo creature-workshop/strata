@@ -1,0 +1,1 @@
+corpus-add: a document added to a corpus header's index and toc, and what it refuses

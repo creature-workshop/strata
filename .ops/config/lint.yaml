@@ -1,6 +1,7 @@
 decisions:
   folder: adrs
   form: one-page
+library_roots: [shell/lib, shell]
 disabled:
   - boolean-tests
   - println

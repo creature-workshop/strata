@@ -1,0 +1,22 @@
+as h corpus-new 1299709 104729
+as first read {"name":"build","ok":true,"reads":["lib/a.sh"]}
+as one corpus-add @h $first jobs/2026-09
+as second read {"name":null,"took":1.5}
+as two corpus-add @one $second jobs/2026-10
+as word str x
+corpus-add @two $word notes
+to_strh @two 1299709 104729 0
+to_strh @second 1299709 104729 2
+corpus-add @two $second jobs/2026-09
+corpus-add @h $first /jobs
+corpus-add @h $first jobs//x
+corpus-add @h $first jobs/../x
+corpus-add @h $first __header__
+corpus-add @h $first jobs/__header__
+corpus-add @h $first
+as shut bool true
+as closed set @h .fingerprint.closed $shut
+corpus-add @closed $first jobs/2026-09
+corpus-add @first $first jobs/2026-09
+as odd read 0."id":uuid=7
+corpus-add @h $odd ids

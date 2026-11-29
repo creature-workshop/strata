@@ -1,0 +1,1 @@
+corpus-new: the header of a new corpus from its two seeds, and the seeds it refuses

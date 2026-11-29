@@ -1,0 +1,11 @@
+as h corpus-new 1299709 104729
+type @h
+get @h .fingerprint.uses
+get @h .index
+get @h .toc
+to_strh @h 1299709 104729 0
+corpus-new 0 104729
+corpus-new 1299709 2147483563
+corpus-new x 104729
+corpus-new 0012 104729
+corpus-new 1299709
