@@ -2,18 +2,10 @@
 # elements of a list uses. This file contains functions only. The program
 # that loads it defines compare_elements(a, b), which returns -1, 0 or 1
 # for two elements that elements.awk read. Loaded after lines.awk,
-# order.awk and elements.awk.
+# order.awk, elements.awk and number_compare.awk, which compares two
+# numbers.
 #
 #   SORTED[1..MEMBERS]    the elements in order, after sort_elements()
-
-# Compares two numbers: -1, 0 or 1.
-function order_of_numbers(a, b) {
-  if (a == b) {
-    return 0
-  }
-
-  return (a < b) ? -1 : 1
-}
 
 # Compares two texts byte by byte: -1, 0 or 1. The empty string joined to
 # each makes awk compare them as texts even when both read as numbers.

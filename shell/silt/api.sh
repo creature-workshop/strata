@@ -70,7 +70,18 @@ lines belongs to the awk tier, which answers the same call the same way.
   silt__equals    whether two documents are the same value
   silt__is_true   whether a document is the bool true
   silt__is_false  whether a document is the bool false
-  silt__is_zero   whether a document is the int 0
+  silt__is_zero   whether a document is a number equal to zero
+  silt__is_positive  whether a document is a number above zero
+  silt__is_negative  whether a document is a number below zero
+  silt__is_number    whether a document is one int or one float
+  silt__is_integer   whether a document is one int
+  silt__is_nan       whether a document is the float nan
+  silt__number__gt        whether one number is greater than another
+  silt__number__lt        whether one number is less than another
+  silt__number__eq        whether two numbers are equal
+  silt__number__ne        whether two numbers are not equal
+  silt__number__gte       whether one number is greater than another or equal to it
+  silt__number__lte       whether one number is less than another or equal to it
   silt__not       the opposite of a bool
   silt__defined   whether a value is a document and is not a null
   silt__empty     whether a map or a list has no members
@@ -249,6 +260,7 @@ __silt__home || return 1
 . "$__silt__DIR/pluck.sh"
 . "$__silt__DIR/project.sh"
 . "$__silt__DIR/truth.sh"
+. "$__silt__DIR/number.sh"
 . "$__silt__DIR/defined.sh"
 . "$__silt__DIR/bool.sh"
 . "$__silt__DIR/option.sh"

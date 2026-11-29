@@ -1,0 +1,98 @@
+as two read 2
+as three read 3
+as half read 2.5
+as twofloat read 2.0
+as minus read -7
+as zero read 0
+as minuszero read 0.:int=-0
+as long read 99999999999999999999
+as longless read 99999999999999999998
+as longer read 100000000000000000000
+as neglong read -99999999999999999999
+as neglonger read -100000000000000000000
+number__gt @three $two
+number__gt @two $three
+number__gt @two $two
+number__lt @two $three
+number__lt @three $two
+number__eq @two $two
+number__eq @two $three
+number__ne @two $three
+number__ne @two $two
+number__ne @two $twofloat
+number__ne @long $longless
+number__gte @two $two
+number__gte @two $three
+number__lte @two $two
+number__lte @three $two
+number__lt @minus $two
+number__gt @half $two
+number__lt @half $two
+number__eq @two $twofloat
+number__gte @twofloat $two
+number__lte @half $two
+number__gt @long $longless
+number__lt @long $longless
+number__lt @long $longer
+number__eq @long $long
+number__gt @long $two
+number__lt @two $long
+number__gt @neglong $long
+number__lt @neglong $long
+number__gt @long $neglong
+number__gt @neglong $neglonger
+number__lt @neglonger $neglong
+number__eq @neglong $neglong
+number__lt @neglong $minus
+number__gt @long $minuszero
+number__gt @long $half
+is_positive @three
+is_positive @zero
+is_positive @minus
+is_positive @half
+is_positive @long
+is_negative @minus
+is_negative @zero
+is_negative @minuszero
+is_negative @neglong
+is_negative @half
+as zerofloat read 0.0
+is_zero @zero
+is_zero @zerofloat
+is_zero @minuszero
+is_zero @three
+is_zero @half
+as word str 3
+as list read [1,2]
+as nan read 0.:float=nan
+as inf read 0.:float=inf
+number__gt @word $two
+number__gt @two $word
+number__gt @list $two
+number__gt @two
+number__lt @nan $two
+number__lt @two $inf
+is_positive @nan
+is_negative @word
+number__ne @two $word
+is_zero @word
+is_zero @nan
+is_zero @list
+is_number @three
+is_number @half
+is_number @nan
+is_number @word
+is_number @list
+is_integer @three
+is_integer @long
+is_integer @twofloat
+is_integer @word
+is_nan @nan
+is_nan @inf
+is_nan @three
+is_nan @word
+is_positive @inf
+as neginf read 0.:float=-inf
+is_negative @neginf
+is_negative @inf
+is_zero @inf

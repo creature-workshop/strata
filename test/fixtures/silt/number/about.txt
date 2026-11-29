@@ -1,0 +1,11 @@
+The number verbs compare two numbers and answer true or false. Two short
+ints are compared by the shell's arithmetic. An int too long for it is
+compared exactly, by its sign and then by its digits a piece at a time, and
+two negative ints order the other way round. A comparison with a float goes
+to awk, where an int and a float of one value are equal, so ne says they do
+not differ. A comparison refuses a str, a list, a missing number, and a
+float that is nan or inf. is_zero, is_positive and is_negative say where a
+document is from zero: -0 and 0.0 are zero, and a document that is not a
+finite number gets false and no refusal. is_number, is_integer and is_nan
+say what kind of number a document is: nan and inf are floats and so are
+numbers, and 2.0 is no int.

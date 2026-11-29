@@ -81,6 +81,7 @@ fi
 . "$__silt__porcelain__DIR/_member.sh"
 . "$__silt__porcelain__DIR/_merge.sh"
 . "$__silt__porcelain__DIR/_min.sh"
+. "$__silt__porcelain__DIR/_number.sh"
 . "$__silt__porcelain__DIR/_obj.sh"
 . "$__silt__porcelain__DIR/_option.sh"
 . "$__silt__porcelain__DIR/_pick.sh"

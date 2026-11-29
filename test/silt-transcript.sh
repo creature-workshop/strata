@@ -18,7 +18,7 @@
 # key and a text, and option-bare the map and a key; succeeds and fails
 # take a command, and succeeds-reading and fails-reading take one word for
 # the command to read on stdin and then the command.
-# scalar, len, keys, canon, unique, sort, is_true, is_false, is_zero, references,
+# scalar, len, keys, canon, unique, sort, is_true, is_false, is_zero, is_positive, is_negative, is_number, is_integer, is_nan, references,
 # to_json, to_yaml, to_toml, dump, dump-<format>, which sets SILT_DUMP, first, last, sum, values, entries and
 # from_entries take the document; sort_by, group_by, min and max take it and
 # then paths, or none; run takes an awk program, a file beside the calls
@@ -53,7 +53,7 @@
 # read that register, and a writer's words may name one as "$<name>": obj,
 # arr and split take their words alone; bind takes keys, and with takes
 # keys, then --, then a command; push, set, patch, concat, join, equals,
-# merge, deepmerge, flatten, difference, intersect, validate, to_strh and to_strt take the
+# merge, deepmerge, flatten, difference, intersect, validate, number__gt, number__lt, number__eq, number__ne, number__gte, number__lte, to_strh and to_strt take the
 # document first;
 # str and time take the rest of the line as their text. now takes no
 # argument, and its result is printed with every digit replaced by 9,
@@ -117,7 +117,7 @@ transcript__run_call() {
 
   # shellcheck disable=SC2086  # a writer's words are split on purpose
   case "${1%% *}" in
-    obj | arr | bind | with | apply | push | set | patch | get-first | string-first | concat | join | split | equals | pick | without | merge | deepmerge | flatten | difference | intersect | validate | to_strh | to_strt | sort_by | group_by | min | max | run | run-bare) transcript__run_writer "${1%% *}" $__transcript__run_call__rest ;;
+    obj | arr | bind | with | apply | push | set | patch | get-first | string-first | concat | join | split | equals | pick | without | merge | deepmerge | flatten | difference | intersect | validate | to_strh | to_strt | sort_by | group_by | min | max | number__gt | number__lt | number__eq | number__ne | number__gte | number__lte | run | run-bare) transcript__run_writer "${1%% *}" $__transcript__run_call__rest ;;
     map | mapi | mapk | filter | filteri | filterk | find | findi | findk | any | all | reduce | reducei | reducek | project) transcript__run_collection "${1%% *}" $__transcript__run_call__rest ;;
     *) transcript__run_verb "${1%% *}" "$__transcript__run_call__rest" ;;
   esac
@@ -216,7 +216,7 @@ transcript__name_callback() {
 transcript__run_verb() {
   case "$1" in
     type) transcript__type "$2" ;;
-    scalar | len | keys | canon | unique | sort | is_true | is_false | is_zero | references) golden__capture "silt__$1" GOLDEN_ANSWER "$DOCUMENT_FOR_CALL" ;;
+    scalar | len | keys | canon | unique | sort | is_true | is_false | is_zero | is_positive | is_negative | is_number | is_integer | is_nan | references) golden__capture "silt__$1" GOLDEN_ANSWER "$DOCUMENT_FOR_CALL" ;;
     defined | empty | not) golden__capture "silt__$1" GOLDEN_ANSWER "$DOCUMENT_FOR_CALL" ;;
     defined-word | empty-word | not-word) golden__capture "silt__${1%-word}" GOLDEN_ANSWER "$2" ;;
     bool) golden__capture silt__bool GOLDEN_ANSWER "$2" ;;
