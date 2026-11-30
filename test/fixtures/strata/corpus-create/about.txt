@@ -1,0 +1,11 @@
+corpus-create makes a corpus in a directory and answers the corpus: a
+reference to the root, with no header in it. The directory has one file,
+__header__.strh, which is the header corpus-new makes, written as document
+0 with a LID in front of each line. corpus-header reads that file through
+the corpus, and corpus-open answers the same corpus again. The calls then
+show what the verbs refuse, and that a refused corpus-create makes no
+directory: a root that already has a corpus, a seed out of its range, a
+call with no root, a directory with no __header__.strh, a header without
+its toc, a corpus whose uses list features the verbs do not support, and a
+document that is not a corpus. The roots no-toc and uses-digest are corpora
+kept beside this file.

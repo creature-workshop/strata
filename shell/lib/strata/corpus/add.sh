@@ -5,10 +5,6 @@ strata__corpus__add: a corpus header with a document added to its index and
 its toc.
 MODULE
 
-# CONST: The toc path that no document takes: the name of the header's own file, without its ending (ADR.40@strata).
-# private-name-check: allow -- the name of a file, not of a shell function or variable
-__strata__corpus__add__HEADER_PATH='__header__'
-
 : <<'PUB_FUN'
 Answers a corpus header with a SILT document added to it: the header to
 write before the document's first line (ADR.10@strata). Nothing in the
@@ -102,7 +98,7 @@ __strata__corpus__add__require_path() {
       ;;
   esac
 
-  if [ "$1" = "$__strata__corpus__add__HEADER_PATH" ]; then
+  if [ "$1" = "$__strata__corpus__HEADER_PATH" ]; then
     __strata__fail "the path $1 is the corpus's own header, and no document takes it"
     return 1
   fi

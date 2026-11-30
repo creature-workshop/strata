@@ -1,0 +1,1 @@
+corpus-write: documents written into a corpus in a directory and read back, and what it refuses

@@ -1,0 +1,165 @@
+## as corpus corpus-create runs 1299709 104729
+0."root":str="runs"
+## as first read {"name":"build","ok":true,"reads":["lib/a.sh"]}
+0."name":str="build"
+0."ok":bool=true
+0."reads":list
+1.0:str="lib/a.sh"
+## corpus-write $corpus $first jobs/2026-09
+1
+## corpus-file runs jobs/2026-09.strh
+67e924b179c7e1f3 0."name":str="build"
+67e924b168c84c23 0."ok":bool=true
+67e924b17b970259 0."reads":list
+67e924b12da30f25 1.0:str="lib/a.sh"
+## as back corpus-from_strh runs jobs/2026-09.strh
+0."name":str="build"
+0."ok":bool=true
+0."reads":list
+1.0:str="lib/a.sh"
+## equals @back $first
+true
+## as second read {"name":null,"took":1.5}
+0."name":null
+0."took":float=1.5
+## corpus-write $corpus $second jobs/2026-10
+2
+## corpus-file runs jobs/2026-10.strh
+6f59b87579c7e1f3 0."name":null
+6f59b87568c84c23 0."took":float=1.5
+## as back corpus-from_strh runs jobs/2026-10.strh
+0."name":null
+0."took":float=1.5
+## equals @back $second
+true
+## as word str x
+0.:str="x"
+## corpus-write $corpus $word notes
+3
+## corpus-file runs notes.strh
+01e2849379c7e1f3 0.:str="x"
+## as again corpus-open runs
+0."root":str="runs"
+## corpus-write $again $first jobs/2026-11
+4
+## corpus-header $corpus
+0."fingerprint":map
+1."seeds":map
+2."document":int=1299709
+2."line":int=104729
+1."rng":str="ecuyer1988-doc-line"
+1."closed":bool=false
+1."version":int=1
+1."uses":list
+2.0:str="ecuyer1988-doc-line"
+2.1:str="toc"
+2.2:str="keyless-line"
+0."index":list
+1.0:map
+2."key":str="name"
+2."takes":list
+3.0:str="str"
+3.1:str="null"
+1.1:map
+2."key":str="ok"
+2."takes":list
+3.0:str="bool"
+1.2:map
+2."key":str="reads"
+2."takes":list
+3.0:str="list"
+1.3:map
+2."key":str="took"
+2."takes":list
+3.0:str="float"
+0."toc":list
+1.0:map
+2."path":str="jobs/2026-09"
+2."lines":int=4
+1.1:map
+2."path":str="jobs/2026-10"
+2."lines":int=2
+1.2:map
+2."path":str="notes"
+2."lines":int=1
+1.3:map
+2."path":str="jobs/2026-11"
+2."lines":int=4
+## corpus-file runs __header__.strh
+505b3e7c79c7e1f3 0."fingerprint":map
+505b3e7c68c84c23 1."seeds":map
+505b3e7c7b970259 2."document":int=1299709
+505b3e7c2da30f25 2."line":int=104729
+505b3e7c44fbaa08 1."rng":str="ecuyer1988-doc-line"
+505b3e7c6066a65c 1."closed":bool=false
+505b3e7c6ccdd5cb 1."version":int=1
+505b3e7c152af53b 1."uses":list
+505b3e7c208f4107 2.0:str="ecuyer1988-doc-line"
+505b3e7c3753478c 2.1:str="toc"
+505b3e7c1b0f8b23 2.2:str="keyless-line"
+505b3e7c3790b151 0."index":list
+505b3e7c1a39ea10 1.0:map
+505b3e7c4851b2de 2."key":str="name"
+505b3e7c520119df 2."takes":list
+505b3e7c283b0591 3.0:str="str"
+505b3e7c39705dce 3.1:str="null"
+505b3e7c797d6663 1.1:map
+505b3e7c6ecac80c 2."key":str="ok"
+505b3e7c53dd2f3a 2."takes":list
+505b3e7c564dbc34 3.0:str="bool"
+505b3e7c2a8205b7 1.2:map
+505b3e7c2f2a7dca 2."key":str="reads"
+505b3e7c43ac8b04 2."takes":list
+505b3e7c43643b57 3.0:str="list"
+505b3e7c1cce6b69 1.3:map
+505b3e7c106463ef 2."key":str="took"
+505b3e7c2b82bc26 2."takes":list
+505b3e7c6c8e1f89 3.0:str="float"
+505b3e7c2eb11b39 0."toc":list
+505b3e7c269ff5b2 1.0:map
+505b3e7c3e84fd2e 2."path":str="jobs/2026-09"
+505b3e7c16e6853c 2."lines":int=4
+505b3e7c737670f6 1.1:map
+505b3e7c5b1b234a 2."path":str="jobs/2026-10"
+505b3e7c4beac8cc 2."lines":int=2
+505b3e7c340445ec 1.2:map
+505b3e7c73fe34bc 2."path":str="notes"
+505b3e7c3fc5a8bc 2."lines":int=1
+505b3e7c6125d453 1.3:map
+505b3e7c2710a8bf 2."path":str="jobs/2026-11"
+505b3e7c0df7a4f6 2."lines":int=4
+## corpus-files runs
+./__header__.strh
+./jobs/2026-09.strh
+./jobs/2026-10.strh
+./jobs/2026-11.strh
+./notes.strh
+## corpus-write $corpus $second jobs/2026-09
+!! 1 ERROR: silt: the corpus already holds a document at jobs/2026-09
+## corpus-write $corpus $first jobs/../x
+!! 1 ERROR: strata: a document's path is segments joined by /, none of them empty, . or .., not 'jobs/../x'
+## corpus-write $corpus $first __header__
+!! 1 ERROR: strata: the path __header__ is the corpus's own header, and no document takes it
+## corpus-write $corpus $first
+!! 1 ERROR: strata: a document's path is segments joined by /, none of them empty, . or .., not ''
+## corpus-write $first $first jobs/2026-12
+!! 1 ERROR: strata: not a corpus: it is not what create and open answer
+## as inner corpus-create runs/nested 7 11
+0."root":str="runs/nested"
+## corpus-write $corpus $first nested/__header__
+!! 1 ERROR: strata: a file is already at runs/nested/__header__.strh, and the toc lists no document there
+## as shut corpus-open closed
+0."root":str="closed"
+## corpus-write $shut $first jobs/2026-09
+!! 1 ERROR: silt: the header is closed, and a document is added to an open one
+## corpus-files runs
+./__header__.strh
+./jobs/2026-09.strh
+./jobs/2026-10.strh
+./jobs/2026-11.strh
+./nested/__header__.strh
+./notes.strh
+## corpus-files closed
+./__header__.strh
+./about.txt
+./name.txt

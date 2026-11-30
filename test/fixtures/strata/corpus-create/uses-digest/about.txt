@@ -1,0 +1,1 @@
+The header of a new corpus with digest and history added to its uses. The corpus verbs support neither feature, so corpus-open refuses the corpus and names both.

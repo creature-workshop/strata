@@ -1,0 +1,1 @@
+The header of a new corpus with closed set to true and closed listed in its uses. corpus-write refuses to write a document into it, because a document is added to an open header.

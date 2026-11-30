@@ -1,0 +1,16 @@
+as made corpus-create runs 1299709 104729
+corpus-files runs
+corpus-file runs __header__.strh
+corpus-header $made
+as opened corpus-open runs
+equals @opened $made
+corpus-create runs 1299709 104729
+corpus-create other 0 104729
+corpus-files other
+corpus-create
+corpus-open
+corpus-open nowhere
+corpus-open no-toc
+corpus-open uses-digest
+as word str x
+corpus-header $word

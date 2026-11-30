@@ -1,0 +1,1 @@
+The header of a new corpus without its toc. corpus-open refuses it, because a corpus header has a fingerprint, an index and a toc.
