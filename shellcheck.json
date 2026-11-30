@@ -50,7 +50,8 @@
     "test/silt-twins.sh",
     "test/silt-validate.sh",
     "test/silt-without-shellops.sh",
-    "test/silt-workers.sh"
+    "test/silt-workers.sh",
+    "test/strata-corpus-transcript.sh"
   ],
   "exclude": [
     "shell/.ops"

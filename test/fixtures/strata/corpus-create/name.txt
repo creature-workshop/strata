@@ -1,0 +1,1 @@
+corpus-create, corpus-open and corpus-header: a new corpus in a directory, its header read, the corpus opened again, and what they refuse

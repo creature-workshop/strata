@@ -1,0 +1,13 @@
+corpus-write writes a document into a corpus and answers the document's
+number. The first document is number 1 and the second number 2, and a
+document's LIDs are drawn from the header's seeds and its number, so the
+two files open with different LIDs. from_strh reads each file back as the
+document that was written. A scalar is written as one keyless line, and the
+header's uses gain keyless-line. A second corpus opened on the same root
+writes document 4, and corpus-header through the first corpus shows all
+four: a corpus holds no header, so both read the one at rest. The calls
+end with what corpus-write refuses, and show that a refused call writes
+nothing: a path the toc has, a path with a .. segment, the path __header__,
+a call with no path, a document that is not a corpus, a path where a file
+already is although the toc lists no document there, and a closed corpus.
+The root closed is a corpus kept beside this file.

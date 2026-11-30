@@ -1,0 +1,13 @@
+505b3e7c79c7e1f3 0."fingerprint":map
+505b3e7c68c84c23 1."seeds":map
+505b3e7c7b970259 2."document":int=1299709
+505b3e7c2da30f25 2."line":int=104729
+505b3e7c44fbaa08 1."rng":str="ecuyer1988-doc-line"
+505b3e7c6066a65c 1."closed":bool=true
+505b3e7c6ccdd5cb 1."version":int=1
+505b3e7c152af53b 1."uses":list
+505b3e7c208f4107 2.0:str="ecuyer1988-doc-line"
+505b3e7c3753478c 2.1:str="toc"
+505b3e7c1b0f8b23 2.2:str="closed"
+505b3e7c3790b151 0."index":list
+505b3e7c1a39ea10 0."toc":list

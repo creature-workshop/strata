@@ -55,6 +55,9 @@
 # keys, then --, then a command; push, set, patch, concat, join, equals,
 # merge, deepmerge, flatten, difference, intersect, validate, number__gt, number__lt, number__eq, number__ne, number__gte, number__lte, to_strh and to_strt take the
 # document first, and corpus-add takes a header first, then the document and its path;
+# the calls that work on a corpus in a directory, corpus-create, corpus-open,
+# corpus-header, corpus-write, corpus-file, corpus-files and corpus-from_strh, are in
+# test/strata-corpus-transcript.sh, which describes them;
 # str and time take the rest of the line as their text. now takes no
 # argument, and its result is printed with every digit replaced by 9,
 # because the current time is different on every run.
@@ -62,6 +65,7 @@
 set -u
 
 . "$(dirname "$0")/../shell/.golden/shell/golden/api.sh"
+. "$(dirname "$0")/strata-corpus-transcript.sh"
 
 main() {
   transcript__require_usage "$@"
@@ -69,6 +73,7 @@ main() {
   DOCUMENT="$(transcript__read_document "${3:-}")"
 
   golden__transcribe transcript__run_call "$2"
+  transcript__drop_scratch
 }
 
 # The library and the calls are required; the document is not.
@@ -123,7 +128,7 @@ transcript__run_call() {
 
   # shellcheck disable=SC2086  # a writer's words are split on purpose
   case "${1%% *}" in
-    obj | arr | bind | with | apply | push | set | patch | get-first | string-first | concat | join | split | equals | pick | without | merge | deepmerge | flatten | difference | intersect | validate | to_strh | to_strt | sort_by | group_by | min | max | number__gt | number__lt | number__eq | number__ne | number__gte | number__lte | corpus-new | corpus-add | run | run-bare) transcript__run_writer "${1%% *}" $__transcript__run_call__rest ;;
+    obj | arr | bind | with | apply | push | set | patch | get-first | string-first | concat | join | split | equals | pick | without | merge | deepmerge | flatten | difference | intersect | validate | to_strh | to_strt | sort_by | group_by | min | max | number__gt | number__lt | number__eq | number__ne | number__gte | number__lte | corpus-new | corpus-add | corpus-create | corpus-open | corpus-header | corpus-write | corpus-file | corpus-files | corpus-from_strh | run | run-bare) transcript__run_writer "${1%% *}" $__transcript__run_call__rest ;;
     map | mapi | mapk | filter | filteri | filterk | find | findi | findk | any | all | reduce | reducei | reducek | project) transcript__run_collection "${1%% *}" $__transcript__run_call__rest ;;
     *) transcript__run_verb "${1%% *}" "$__transcript__run_call__rest" ;;
   esac
@@ -156,6 +161,7 @@ transcript__run_writer() {
     obj | arr | split) golden__capture "silt__$__transcript__run_writer__verb" GOLDEN_ANSWER "$@" ;;
     corpus-new) golden__capture strata__corpus__new GOLDEN_ANSWER "$@" ;;
     corpus-add) golden__capture strata__corpus__add GOLDEN_ANSWER "$DOCUMENT_FOR_CALL" "$@" ;;
+    corpus-create | corpus-open | corpus-header | corpus-write | corpus-file | corpus-files | corpus-from_strh) transcript__corpus_on_disk "$__transcript__run_writer__verb" "$@" ;;
     bind) transcript__bind "$@" ;;
     with) transcript__with "$@" ;;
     apply) golden__capture silt__apply "$DOCUMENT_FOR_CALL" "$@" ;;

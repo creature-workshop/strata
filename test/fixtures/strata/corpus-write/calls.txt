@@ -1,0 +1,30 @@
+as corpus corpus-create runs 1299709 104729
+as first read {"name":"build","ok":true,"reads":["lib/a.sh"]}
+corpus-write $corpus $first jobs/2026-09
+corpus-file runs jobs/2026-09.strh
+as back corpus-from_strh runs jobs/2026-09.strh
+equals @back $first
+as second read {"name":null,"took":1.5}
+corpus-write $corpus $second jobs/2026-10
+corpus-file runs jobs/2026-10.strh
+as back corpus-from_strh runs jobs/2026-10.strh
+equals @back $second
+as word str x
+corpus-write $corpus $word notes
+corpus-file runs notes.strh
+as again corpus-open runs
+corpus-write $again $first jobs/2026-11
+corpus-header $corpus
+corpus-file runs __header__.strh
+corpus-files runs
+corpus-write $corpus $second jobs/2026-09
+corpus-write $corpus $first jobs/../x
+corpus-write $corpus $first __header__
+corpus-write $corpus $first
+corpus-write $first $first jobs/2026-12
+as inner corpus-create runs/nested 7 11
+corpus-write $corpus $first nested/__header__
+as shut corpus-open closed
+corpus-write $shut $first jobs/2026-09
+corpus-files runs
+corpus-files closed
