@@ -250,7 +250,7 @@
   },
   "features": {},
   "release": {
-    "latest": "0.1.0-dev.26",
+    "latest": "0.1.0-dev.27",
     "stable": "0.0.0"
   }
 }
