@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/intersect.sh: @intersect.
+The `@` name in shell/silt/plumbing/intersect.sh: @intersect.
 FRAGMENT
 
 : <<'PUB_FUN'

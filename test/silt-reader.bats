@@ -6,7 +6,7 @@
 # run test/silt-exercise.sh under strace and under the clock, the subshell
 # case, which runs test/silt-workers.sh under dash and bash, the coverage
 # gate, test/silt-coverage.sh, which reads bash's trace of the goldens, the
-# shape check, test/silt-shape.sh, the check that SILT works without
+# shape check, test/silt-shape.sh, the layout of shell/silt, the check that SILT works without
 # shellops, test/silt-without-shellops.sh, and the check that it works for a
 # caller with IFS unset, test/silt-unset-ifs.sh.
 
@@ -185,7 +185,7 @@ stub_date() {
   assert_output --partial "could not read the current time"
 }
 
-@test "silt__validate: returns the same errors as the shellops jq validator for every case, on both tiers" {
+@test "silt__validate: returns the same errors as the jq validator in test/oracle for every case, on both tiers" {
   run bash "$REPO/test/silt-validate.sh"
   echo "$output"
   assert_success
@@ -213,6 +213,13 @@ stub_date() {
   run bash "$REPO/test/silt-coverage.sh"
   echo "$output"
   assert_success
+}
+
+@test "layout: the only script at the top of shell/silt is api.sh, and the verbs sit in plumbing" {
+  local top
+  top="$(find "$REPO/shell/silt" -maxdepth 1 -name '*.sh' -printf '%f\n' | sort)"
+  assert_equal "$top" "api.sh"
+  [ -f "$REPO/shell/silt/plumbing/parse.sh" ]
 }
 
 @test "shape: no function under shell/silt runs past 60 lines or nests past two levels" {

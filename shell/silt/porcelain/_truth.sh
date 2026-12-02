@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/truth.sh: @is_true, @is_false, @not.
+The `@` names in shell/silt/plumbing/truth.sh: @is_true, @is_false, @not.
 FRAGMENT
 
 : <<'PUB_FUN'

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/translate.sh: @from_json, @to_json, @from_yaml,
+The `@` names in shell/silt/plumbing/translate.sh: @from_json, @to_json, @from_yaml,
 @to_yaml, @from_toml, @to_toml, @from_strh, @from_strt, @to_strt, @to_strh.
 FRAGMENT
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/group_by.sh: @group_by.
+The `@` name in shell/silt/plumbing/group_by.sh: @group_by.
 FRAGMENT
 
 : <<'PUB_FUN'

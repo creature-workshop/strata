@@ -3,6 +3,10 @@
 # takes, the type of the value there, the parent's array, and the last
 # segment as its JSON literal when it is a key, else nothing.
 #
+# The fuzzer needs every path jq itself reports, as the reference the SILT
+# verbs are compared with.
+# jq-program-check: allow
+#
 #   {"a":[1]}  ->  ."a"      ["a"]    array   []     "a"
 #                  ."a"[0]   ["a",0]  number  ["a"]
 

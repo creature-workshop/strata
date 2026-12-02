@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/pick.sh: @pick, @without.
+The `@` names in shell/silt/plumbing/pick.sh: @pick, @without.
 FRAGMENT
 
 : <<'PUB_FUN'

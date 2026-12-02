@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/concat.sh: @concat.
+The `@` name in shell/silt/plumbing/concat.sh: @concat.
 FRAGMENT
 
 : <<'PUB_FUN'

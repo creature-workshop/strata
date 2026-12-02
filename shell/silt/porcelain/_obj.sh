@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/obj.sh: @obj.
+The `@` name in shell/silt/plumbing/obj.sh: @obj.
 FRAGMENT
 
 : <<'PUB_FUN'

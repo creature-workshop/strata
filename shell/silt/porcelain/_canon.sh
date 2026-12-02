@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/canon.sh: @canon, @equals.
+The `@` names in shell/silt/plumbing/canon.sh: @canon, @equals.
 FRAGMENT
 
 : <<'PUB_FUN'

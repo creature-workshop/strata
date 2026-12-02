@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/filter.sh: @filter, @filteri and @filterk.
+The `@` names in shell/silt/plumbing/filter.sh: @filter, @filteri and @filterk.
 FRAGMENT
 
 : <<'PUB_FUN'

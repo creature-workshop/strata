@@ -150,11 +150,14 @@ write_case() {
 # url.
 file_issue() {
   require_key
-  local issue
+  local issue identifier url id
   issue="$(create_issue)"
-  printf '%s %s\n' "$(@get "$issue" '.identifier')" "$(@get "$issue" '.url')"
+  @get identifier "$issue" '.identifier'
+  @get url "$issue" '.url'
+  printf '%s %s\n' "$identifier" "$url"
   if [ -n "${CI_JOB_URL:-}" ]; then
-    attach_run "$(@get "$issue" '.id')"
+    @get id "$issue" '.id'
+    attach_run "$id"
   fi
 }
 
@@ -170,27 +173,29 @@ require_key() {
 # script, since the client's own issue-create names no project. Prints the
 # issue object Linear answers with.
 create_issue() {
-  local variables data
-  variables="$(@obj \
+  local variables http_options data issue
+  @obj variables \
     '.teamId' "$TEAM_ID" \
     '.projectId' "$PROJECT_ID" \
     '.title' "$(cat "$WORK/title")" \
     '.description' "$(cat "$WORK/description.md")"
-  )"
-  data="$(graphql__request "$ENDPOINT" "$(@obj '.auth' "$LINEAR_API_KEY")" "$(cat "$FUZZ/issue-create.graphql")" "$variables")"
-  @get "$data" '.issueCreate.issue'
+  @obj http_options '.auth' "$LINEAR_API_KEY"
+  data="$(graphql__request "$ENDPOINT" "$http_options" "$(cat "$FUZZ/issue-create.graphql")" "$variables")"
+  @get issue "$data" '.issueCreate.issue'
+  printf '%s\n' "$issue"
 }
 
 # Puts a link card for the job on the issue, through shellops' Linear
 # client.
 attach_run() {
   local attachment options
-  attachment="$(@set "$(linear__new_attachment)" \
+  attachment="$(linear__new_attachment)"
+  @set attachment "$attachment" \
     '.title' "fuzz run ${CI_JOB_ID:-}" \
     '.url' "$CI_JOB_URL" \
     '.subtitle' "the job and its artifacts"
-  )"
-  options="$(@set "$(linear__new_linear_options)" '.token' "$LINEAR_API_KEY")"
+  options="$(linear__new_linear_options)"
+  @set options "$options" '.token' "$LINEAR_API_KEY"
   linear__add_attachment "$1" "$attachment" "$options"
 }
 

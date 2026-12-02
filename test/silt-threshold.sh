@@ -4,7 +4,7 @@
 # the walk forced to the shell (SILT_THRESHOLD past N) and forced to awk
 # (SILT_THRESHOLD=0), under dash and under bash, in milliseconds per call
 # over a few calls, as tab-separated rows; pipe through column -t for a
-# table. The number the constant in shell/silt/constants.sh carries is read
+# table. The number the constant in shell/silt/plumbing/constants.sh carries is read
 # off the bash columns, where the two cross first.
 #
 # Usage: test/silt-threshold.sh [<lines>...] | column -t

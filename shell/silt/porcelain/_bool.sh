@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/bool.sh: @bool, @null.
+The `@` names in shell/silt/plumbing/bool.sh: @bool, @null.
 FRAGMENT
 
 : <<'PUB_FUN'
