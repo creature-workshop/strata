@@ -12,7 +12,7 @@
 # the seeds and the index it drew. test/fuzz/schema.mjs draws schemas from
 # the seed for the value, one derived from it, two that one loosened or
 # broken, and two free of it, and test/silt-validate.sh holds silt__validate
-# over each to shellops' jq validator, error for error. A case that fails
+# over each to the jq validator in test/oracle, error for error. A case that fails
 # is kept under the work directory and named with its seed, what differed
 # in its report file, so it reproduces, reduces to a golden by hand, and
 # files as an issue through test/silt-fuzz-report.sh. SILT_TRANSCRIPT names

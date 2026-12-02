@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/text_is_not.sh: @text_is_not.
+The `@` name in shell/silt/plumbing/text_is_not.sh: @text_is_not.
 FRAGMENT
 
 : <<'PUB_FUN'

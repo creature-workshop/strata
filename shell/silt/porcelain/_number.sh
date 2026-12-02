@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/number.sh: @number__gt, @number__lt,
+The `@` names in shell/silt/plumbing/number.sh: @number__gt, @number__lt,
 @number__eq, @number__ne, @number__gte, @number__lte, @is_zero,
 @is_positive, @is_negative, @is_number, @is_integer and @is_nan.
 FRAGMENT

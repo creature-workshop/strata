@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/map.sh: @map, @mapi and @mapk.
+The `@` names in shell/silt/plumbing/map.sh: @map, @mapi and @mapk.
 FRAGMENT
 
 : <<'PUB_FUN'

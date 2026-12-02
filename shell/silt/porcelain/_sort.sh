@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/sort.sh: @sort.
+The `@` name in shell/silt/plumbing/sort.sh: @sort.
 FRAGMENT
 
 : <<'PUB_FUN'

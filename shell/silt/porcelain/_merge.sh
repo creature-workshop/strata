@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/merge.sh: @merge.
+The `@` name in shell/silt/plumbing/merge.sh: @merge.
 FRAGMENT
 
 : <<'PUB_FUN'

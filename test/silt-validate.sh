@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Compares silt__validate with the shellops jq validator
-# (lib/structs/jsonschema.jq), which defines the behaviour silt__validate
-# must match.
+# Compares silt__validate with the jq validator in test/oracle
+# (jsonschema.jq), which defines the behaviour silt__validate must match.
 #
 # The cases file is a JSON list of {name, schema, value}. A case can also
 # have "docs": a map from a key to another schema document that the schema
@@ -14,9 +13,6 @@
 # map's keys in the order it read them. So the script sorts the keys of the
 # schema and the value before it hands them to the jq validator.
 #
-# SHELLOPS_DIR sets which shellops checkout provides the jq validator. The
-# default is the vendored submodule.
-#
 # Usage: test/silt-validate.sh [<cases file>]
 #
 # The default cases file is test/fixtures/silt/validate/cases/cases.json.
@@ -24,7 +20,7 @@
 set -uo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STRUCTS="${SHELLOPS_DIR:-$REPO/shell/.ops}/lib/structs"
+ORACLE="$REPO/test/oracle"
 CASES="${1:-$REPO/test/fixtures/silt/validate/cases/cases.json}"
 
 export SILT_DIR="$REPO/shell/silt"
@@ -45,8 +41,8 @@ main() {
 
 # Exits with a usage error if the jq validator cannot be found.
 require_oracle() {
-  if [ ! -f "$STRUCTS/jsonschema.jq" ]; then
-    printf 'silt-validate: no validator at %s; set SHELLOPS_DIR or run git submodule update --init\n' "$STRUCTS/jsonschema.jq" >&2
+  if [ ! -f "$ORACLE/jsonschema.jq" ]; then
+    printf 'silt-validate: no validator at %s\n' "$ORACLE/jsonschema.jq" >&2
     exit 2
   fi
 }
@@ -101,8 +97,8 @@ read_documents() {
 errors_of_jq() {
   printf '%s' "$2" \
     | jq \
-      -L "$STRUCTS/jq" \
-      -f "$STRUCTS/jsonschema.jq" \
+      -L "$ORACLE/jq" \
+      -f "$ORACLE/jsonschema.jq" \
       --argjson schema "$1" \
       --argjson data "$2" \
       --argjson docs "$3" \

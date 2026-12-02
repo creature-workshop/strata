@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/defined.sh: @defined, @empty.
+The `@` names in shell/silt/plumbing/defined.sh: @defined, @empty.
 FRAGMENT
 
 : <<'PUB_FUN'

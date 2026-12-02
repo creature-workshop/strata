@@ -28,6 +28,7 @@ LINES_BAR=95
 
 main() {
   parse_args "$@"
+  scripts=("$LIBRARY/api.sh" "$LIBRARY"/plumbing/*.sh)
 
   trace_goldens
   trace_exercise
@@ -88,7 +89,7 @@ document_of() {
 # Every function the library defines against every function the trace entered.
 report_functions() {
   local defined entered missing total percent
-  defined="$(grep -h '^[a-z_]*() {' "$LIBRARY"/*.sh | sed 's/() {.*//' | sort -u)"
+  defined="$(grep -h '^[a-z_]*() {' "${scripts[@]}" | sed 's/() {.*//' | sort -u)"
   entered="$(cut -d: -f3 "$TRACE" | grep -v '^source$' | sort -u)"
   missing="$(comm -23 <(printf '%s\n' "$defined") <(printf '%s\n' "$entered"))"
   total="$(printf '%s\n' "$defined" | wc -l)"
@@ -104,7 +105,7 @@ report_functions() {
 # Executed lines against executable lines, per file and in total.
 report_lines() {
   local file executable executed total_executable=0 total_executed=0 percent
-  for file in "$LIBRARY"/*.sh; do
+  for file in "${scripts[@]}"; do
     executable_lines "$file"
     executable="$(wc -l < "$TRACE.executable")"
     executed="$(executed_lines "$file")"

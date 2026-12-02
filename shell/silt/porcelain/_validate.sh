@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/validate.sh: @validate, @references.
+The `@` names in shell/silt/plumbing/validate.sh: @validate, @references.
 FRAGMENT
 
 : <<'PUB_FUN'

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/bind.sh: @bind, @unbind, @with.
+The `@` names in shell/silt/plumbing/bind.sh: @bind, @unbind, @with.
 FRAGMENT
 
 : <<'PUB_FUN'

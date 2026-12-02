@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/find.sh: @find, @findi and @findk.
+The `@` names in shell/silt/plumbing/find.sh: @find, @findi and @findk.
 FRAGMENT
 
 : <<'PUB_FUN'

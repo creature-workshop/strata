@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/reduce.sh: @reduce, @reducei and @reducek.
+The `@` names in shell/silt/plumbing/reduce.sh: @reduce, @reducei and @reducek.
 FRAGMENT
 
 : <<'PUB_FUN'

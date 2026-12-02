@@ -4,7 +4,8 @@
 # inside a function whose body starts at two. Prints each function that
 # breaks either rule and fails when there is one.
 #
-# Usage: test/silt-shape.sh [<file>...]; every shell/silt/*.sh when none is given
+# Usage: test/silt-shape.sh [<file>...]; shell/silt/api.sh and every
+# shell/silt/plumbing/*.sh when none is given
 
 set -euo pipefail
 
@@ -15,7 +16,7 @@ INDENT_CAP=6
 main() {
   local files=("$@")
   if [ "${#files[@]}" -eq 0 ]; then
-    files=("$REPO"/shell/silt/*.sh)
+    files=("$REPO"/shell/silt/api.sh "$REPO"/shell/silt/plumbing/*.sh)
   fi
 
   local findings

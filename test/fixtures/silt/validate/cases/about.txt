@@ -1,4 +1,4 @@
 A list of cases, each with a name, a schema and a value.
-test/silt-validate.sh checks that silt__validate and the shellops jq
-validator report the same errors for every case. The golden test in this
+test/silt-validate.sh checks that silt__validate and the jq
+validator in test/oracle report the same errors for every case. The golden test in this
 directory does not use this file.

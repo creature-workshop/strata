@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` name in shell/silt/join.sh: @join.
+The `@` name in shell/silt/plumbing/join.sh: @join.
 FRAGMENT
 
 : <<'PUB_FUN'

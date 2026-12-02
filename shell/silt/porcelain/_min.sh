@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 : <<'FRAGMENT'
-The `@` names in shell/silt/min.sh: @min, @max.
+The `@` names in shell/silt/plumbing/min.sh: @min, @max.
 FRAGMENT
 
 : <<'PUB_FUN'
